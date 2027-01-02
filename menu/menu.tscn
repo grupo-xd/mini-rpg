@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://doawekw6taoq"]
+
+[ext_resource type="Script" uid="uid://bpyianws5xq6n" path="res://menu/scripts/menu.gd" id="1_pbjm4"]
+[ext_resource type="Script" uid="uid://biiftryw0ctnj" path="res://menu/scripts/iniciar_jogo_button.gd" id="2_juveg"]
+[ext_resource type="Script" uid="uid://noscr1ysu286" path="res://menu/scripts/opcoes_button.gd" id="2_svuvw"]
+[ext_resource type="Script" uid="uid://dwom8fcghmgnd" path="res://menu/scripts/sair_button.gd" id="3_juveg"]
+[ext_resource type="PackedScene" uid="uid://co4fyt87gqqva" path="res://opcoes/opcoes.tscn" id="4_v6yed"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouk20"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lti8b"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hy44"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytr4m"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 10
+
+[node name="MenuScene" type="Control" unique_id=230429847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pbjm4")
+
+[node name="LogoLabel" type="Label" parent="." unique_id=504235120]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.3
+anchor_right = 0.5
+anchor_bottom = 0.3
+offset_left = -35.0
+offset_top = -7.304016
+offset_right = 31.0
+offset_bottom = 15.695984
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "MiniRPG"
+
+[node name="IniciarJogoButton" type="Button" parent="." unique_id=247349521]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -25.0
+offset_right = 60.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ouk20")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lti8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4hy44")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ytr4m")
+text = "Iniciar jogo"
+script = ExtResource("2_juveg")
+
+[node name="OpcoesButton" type="Button" parent="." unique_id=853921904]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 36.0
+offset_right = 60.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ouk20")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lti8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4hy44")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ytr4m")
+text = "Opções"
+script = ExtResource("2_svuvw")
+
+[node name="SairButton" type="Button" parent="." unique_id=1696926980]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 96.0
+offset_right = 60.0
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ouk20")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lti8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4hy44")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_ytr4m")
+text = "Sair"
+script = ExtResource("3_juveg")
+
+[node name="Opcoes" parent="." unique_id=1785141431 instance=ExtResource("4_v6yed")]
+layout_mode = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="pressed" from="IniciarJogoButton" to="." method="_on_iniciar_jogo_button_pressed"]
+[connection signal="pressed" from="IniciarJogoButton" to="IniciarJogoButton" method="_on_pressed"]
+[connection signal="pressed" from="OpcoesButton" to="." method="_on_opcoes_button_pressed"]
+[connection signal="pressed" from="OpcoesButton" to="OpcoesButton" method="_on_pressed"]
+[connection signal="button_down" from="SairButton" to="SairButton" method="_on_button_down"]
+[connection signal="pressed" from="SairButton" to="SairButton" method="_on_pressed"]
